@@ -1,0 +1,140 @@
+{
+  "about": "Security and quality: GitHub alerts, bot updates and checks gone red, each a chain of events with what solved it, and the chains it was met together with (one cause behind several).",
+  "chains": [
+    {
+      "id": "bot-major-breaks-npm-ci",
+      "events": [
+        "dependabot:major-bump",
+        "pull-request:merged-by-person",
+        "npm-ci:eresolve",
+        "checks:red-on-development",
+        "checks:red-unnoticed"
+      ],
+      "cataclysm": "npm-ci:eresolve",
+      "solution": "A major merged against its dependants' peer range (inquirer 14 vs @commitlint/cz-commitlint, TypeScript 7 vs openapi-typescript). The version only a peer needs goes back into the range; an unused dependant gets an override to the root version ($typescript); Dependabot ignores the majors outside the range until the dependant accepts them.",
+      "seen": ["#24 and #30 merged 2026-11-09; development red 2026-12-02 to 2026-12-14"],
+      "topics": ["dependencies", "npm", "peers", "ci"],
+      "related": [
+        "typescript-major-surfaces-type-errors",
+        "docs-export-behind-uv-lock",
+        "major-outside-adapter-peer"
+      ]
+    },
+    {
+      "id": "typescript-major-surfaces-type-errors",
+      "events": ["typescript:major", "npm-ci:eresolve", "npm-ci:fixed", "tsc:new-error"],
+      "cataclysm": "tsc:new-error",
+      "solution": "The new compiler only ran once npm ci worked again; its stricter types (an event listener's argument now unknown) are typed at the call.",
+      "seen": ["2026-12-14: supervisor.ts monitor error, TypeScript 7.0"],
+      "topics": ["typescript", "ci"],
+      "related": ["bot-major-breaks-npm-ci"]
+    },
+    {
+      "id": "major-outside-adapter-peer",
+      "events": ["dependabot:major-bump", "peer:out-of-range", "checks:npm-ci-failed"],
+      "cataclysm": "checks:npm-ci-failed",
+      "solution": "commitizen 5/6 is outside @commitlint/cz-commitlint's peer (^4): the pull request is closed and Dependabot ignores that major until the adapter takes it. Never bypass a peer with --legacy-peer-deps.",
+      "seen": ["#49 (commitizen 5.0.2, then 6.0.0)"],
+      "topics": ["dependencies", "npm", "peers"],
+      "related": ["bot-major-breaks-npm-ci"]
+    },
+    {
+      "id": "docs-export-behind-uv-lock",
+      "events": [
+        "dependabot:uv-update",
+        "uv-lock:moved",
+        "docs-export:stale",
+        "checks:docs-failed"
+      ],
+      "cataclysm": "checks:docs-failed",
+      "solution": "Dependabot moves docs/uv.lock, never the requirements.txt Read the Docs installs: task docs:lock makes the export follow. For good: a bot's update lands in dev/dependabot with the lock checked alone, and adopt.sh regenerates the export there.",
+      "seen": ["#45 merged 2026-12-02", "#47", "#54"],
+      "topics": ["dependencies", "docs", "uv", "ci"],
+      "related": ["bot-updates-one-by-one", "bot-major-breaks-npm-ci"]
+    },
+    {
+      "id": "bot-updates-one-by-one",
+      "events": [
+        "dependabot:pull-request",
+        "base:development",
+        "checks:failed-on-generated-file",
+        "pull-requests:pile-up"
+      ],
+      "cataclysm": "pull-requests:pile-up",
+      "solution": "The bot is a contributor: its updates target dev/dependabot (a feeder of the loop) and merge there by themselves once checked; the generated files follow there; one pull request dev/dependabot → development is adopted by a person.",
+      "seen": ["issue #55, 2026-12-14"],
+      "topics": ["dependencies", "loop", "ci"],
+      "related": ["docs-export-behind-uv-lock", "transitive-advisory-in-a-tool"]
+    },
+    {
+      "id": "transitive-advisory-in-a-tool",
+      "events": [
+        "dependabot:alert",
+        "dependency:transitive",
+        "upstream:pins-vulnerable-line",
+        "dependabot:no-fix-pull-request"
+      ],
+      "cataclysm": "dependabot:no-fix-pull-request",
+      "solution": "An override pins the patched line, scoped to the tool when the jump is major (tar ^8 under @go-task/cli), global when it is a patch (cross-spawn ^7.1.1, basic-ftp ^6.2.4); then npm ci, the checks, and the tool run once by hand.",
+      "seen": ["tar x19 and cross-spawn x2, 2026-12-14", "basic-ftp via Task 3.54+ (#29, #52)"],
+      "topics": ["dependencies", "security", "npm", "overrides"],
+      "related": ["bot-updates-one-by-one"]
+    },
+    {
+      "id": "alert-open-after-fix",
+      "events": ["fix:on-development", "alert:still-open", "code-scanning:reads-default-branch"],
+      "cataclysm": "alert:still-open",
+      "solution": "Dependabot and code scanning count the default branch: an alert closes when master holds the fix. Before that, the scan of the pull request into master is the evidence (its analyses with 0 results).",
+      "seen": ["2026-12-14: 35 code scanning alerts fixed on revision, PR #53 scanned clean"],
+      "topics": ["github", "alerts"],
+      "related": ["polynomial-redos-on-a-line", "unpinned-action-tag"]
+    },
+    {
+      "id": "polynomial-redos-on-a-line",
+      "events": [
+        "code-scanning:polynomial-redos",
+        "regex:overlapping-or-unclosed",
+        "input:untrusted-line"
+      ],
+      "cataclysm": "code-scanning:polynomial-redos",
+      "solution": "The regex becomes a linear scanner (core/text.ts: trimEnd, words): a closer not found from one point is never searched for again. Tests: hostile lines stay fast, and the old regex's answers still come out (the same cases pass on the old code).",
+      "seen": [
+        "alerts #27-#32 (issues #61-#66): authors, REPL, .omnis.toml, .gitignore, import source"
+      ],
+      "topics": ["security", "redos", "parsing"],
+      "related": ["alert-open-after-fix"]
+    },
+    {
+      "id": "check-then-read-race",
+      "events": ["code-scanning:file-system-race", "stat:by-path", "read:by-path"],
+      "cataclysm": "code-scanning:file-system-race",
+      "solution": "Open once (O_NOFOLLOW: a link is refused), check the descriptor (fstat), read the descriptor, close it in finally.",
+      "seen": ["alert #34 (issue #59): NodeHost.digest"],
+      "topics": ["security", "files"],
+      "related": ["alert-open-after-fix"]
+    },
+    {
+      "id": "configured-url-fetched",
+      "events": [
+        "code-scanning:file-access-to-http",
+        "code-scanning:http-to-file-access",
+        "service-file:url",
+        "probe:answer-saved"
+      ],
+      "cataclysm": "code-scanning:file-access-to-http",
+      "solution": "Reading a URL from configuration and saving the answer is the design; the URL is held to it: http(s) only (refused when the service is read and again in the supervisor), no redirect followed, only a boolean saved. The PR's scan then found nothing.",
+      "seen": ["alerts #33 and #35 (issues #60, #58): the daemon's ready probe"],
+      "topics": ["security", "network", "daemon"],
+      "related": ["alert-open-after-fix"]
+    },
+    {
+      "id": "unpinned-action-tag",
+      "events": ["code-scanning:unpinned-tag", "workflow:uses-tag"],
+      "cataclysm": "code-scanning:unpinned-tag",
+      "solution": "Every uses: names the commit its tag pointed to, the exact release in a comment (# v7.0.1); Dependabot's github-actions updater moves both together.",
+      "seen": ["alerts #1-#26, #36, #37 (issues #56, #57, #67-#90)"],
+      "topics": ["security", "ci", "supply-chain"],
+      "related": ["alert-open-after-fix"]
+    }
+  ]
+}
