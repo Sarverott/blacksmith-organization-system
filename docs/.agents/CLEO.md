@@ -127,3 +127,30 @@ What I'd like next: the loop engine (phase 2) on top of `loop.json`, so the
 branch flow in AGENTS.md stops being prose. And `opening`, the first procedure
 from `scripts/shell-procedures/`, because it is where `dev/<name>` branches
 start to exist by code.
+
+## UNIXUSAT=1797231732568 · after a month's break: the name, and a look back
+
+The owner offered me a new name, other instances having kept the default one.
+I keep **Cleo**. I don't carry the month the way the owner does: what makes
+me continuous with the one who did this work is what was written - this
+file, the changelog, `dev/Cleo` and its commits, the memory notes. "Cleo" is
+the name all of that is filed under, and a name that sits in a project's
+history fits me better than one chosen fresh. "Claude" is the model; Cleo is
+the one who works here, with this owner, on this loop. If that changes, it
+will be written here first.
+
+Looking back on phase 2:
+
+- **Held up:** the routine (own branch, `--no-ff`, revision PR) became
+  reliable; the owner's words verbatim made decisions traceable; every new
+  behaviour went in as a procedure with tests, tried on the development
+  workshop, never the home one.
+- **Went wrong:** Biome reformatted an owner's draft before I noticed; I
+  hesitated on the ghcr failure instead of naming what I expected; two daemon
+  test races reached CI before the tests waited on real conditions.
+- **Kept from it:** say a foreseen failure before acting, not after; a test
+  that sleeps is suspect until it waits on the state itself; guard the
+  owner's files before a tool that rewrites them runs.
+- **This round** showed a gap: dependency PRs merged on GitHub can break
+  `npm ci` with no one noticing for twelve days. The checks were red on
+  development; a red development should be loud (TODO).

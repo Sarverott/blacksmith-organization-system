@@ -150,3 +150,4 @@ history: [../changelog/](../changelog/phase-0.md).
 ## Later
 
 - [ ] An API reference on Scalar (`SCALAR_API_TOKEN` in `publish-env`), once BOS has an HTTP API ([TODO] phase)
+- [ ] A red `development` is loud: a failed check on it opens an issue (or pings the owner) instead of waiting for the next revision run; Dependabot merges made on GitHub broke `npm ci` for twelve days unnoticed (2026-12)
