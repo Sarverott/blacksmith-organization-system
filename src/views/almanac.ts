@@ -67,6 +67,12 @@ export function recallText({ events, prediction, chains }: RecallContext): strin
     if (chain.seen?.length) {
       lines.push(`    seen: ${chain.seen.join("; ")}`);
     }
+    if (chain.topics?.length) {
+      lines.push(`    topics: ${chain.topics.join(", ")}`);
+    }
+    if (chain.related?.length) {
+      lines.push(`    met with: ${chain.related.join(", ")}`);
+    }
   }
   return lines.join("\n");
 }

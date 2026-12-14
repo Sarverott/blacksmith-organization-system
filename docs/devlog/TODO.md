@@ -126,6 +126,24 @@ history: [../changelog/](../changelog/phase-0.md).
 - [x] Record final PR dispositions and checked commit SHAs for the owner
 - [x] Group routine bot updates, add lock/audit/container checks, and record the maintenance procedure in the agent notes
 
+## Security and quality: 2026-12-14
+
+The GitHub issues and alerts of the repository, each solved on `dev/Cleo` (or by the
+owner where noted), its chain recorded in the almanac
+(`resources/almanac/patterning/security-and-quality.json`), then the issue closed.
+
+- [ ] Dependabot works from `dev/dependabot`: its pull requests merge there after checks, the docs export follows uv.lock there, and one pull request `dev/dependabot` → `development` is adopted by a person ([#55](https://github.com/Sarverott/blacksmith-organization-system/issues/55))
+- [ ] The broken Dependabot pull requests: #37 (astro, conflicting, superseded), #47 and #54 (uv.lock moved, the docs export not), #49 (commitizen 6 outside the adapter's peers), #52 (Task 3.55 brings back the basic-ftp chain)
+- [ ] `npm ci` red on development since 2026-12-02 (inquirer 14 and TypeScript 7 outside their dependants' peers)
+- [ ] Dependabot alerts: tar (19) and cross-spawn (2) overridden; astro and certifi fixed on development; glob (commitizen 4) and css-what (astro's svgo) wait for upstream
+- [ ] Polynomial regular expressions replaced by linear code ([#61](https://github.com/Sarverott/blacksmith-organization-system/issues/61), [#62](https://github.com/Sarverott/blacksmith-organization-system/issues/62), [#63](https://github.com/Sarverott/blacksmith-organization-system/issues/63), [#64](https://github.com/Sarverott/blacksmith-organization-system/issues/64), [#65](https://github.com/Sarverott/blacksmith-organization-system/issues/65), [#66](https://github.com/Sarverott/blacksmith-organization-system/issues/66))
+- [ ] The file checked by `digest` is the file read ([#59](https://github.com/Sarverott/blacksmith-organization-system/issues/59))
+- [ ] The daemon's ready probe: http(s) only, no redirect ([#58](https://github.com/Sarverott/blacksmith-organization-system/issues/58), [#60](https://github.com/Sarverott/blacksmith-organization-system/issues/60))
+- [ ] Every action pinned to a commit ([#56](https://github.com/Sarverott/blacksmith-organization-system/issues/56), [#57](https://github.com/Sarverott/blacksmith-organization-system/issues/57), [#67](https://github.com/Sarverott/blacksmith-organization-system/issues/67), [#68](https://github.com/Sarverott/blacksmith-organization-system/issues/68), [#69](https://github.com/Sarverott/blacksmith-organization-system/issues/69), [#70](https://github.com/Sarverott/blacksmith-organization-system/issues/70), [#71](https://github.com/Sarverott/blacksmith-organization-system/issues/71), [#72](https://github.com/Sarverott/blacksmith-organization-system/issues/72), [#73](https://github.com/Sarverott/blacksmith-organization-system/issues/73), [#74](https://github.com/Sarverott/blacksmith-organization-system/issues/74), [#75](https://github.com/Sarverott/blacksmith-organization-system/issues/75), [#76](https://github.com/Sarverott/blacksmith-organization-system/issues/76), [#77](https://github.com/Sarverott/blacksmith-organization-system/issues/77), [#78](https://github.com/Sarverott/blacksmith-organization-system/issues/78), [#79](https://github.com/Sarverott/blacksmith-organization-system/issues/79), [#80](https://github.com/Sarverott/blacksmith-organization-system/issues/80), [#81](https://github.com/Sarverott/blacksmith-organization-system/issues/81), [#82](https://github.com/Sarverott/blacksmith-organization-system/issues/82), [#83](https://github.com/Sarverott/blacksmith-organization-system/issues/83), [#84](https://github.com/Sarverott/blacksmith-organization-system/issues/84), [#85](https://github.com/Sarverott/blacksmith-organization-system/issues/85), [#86](https://github.com/Sarverott/blacksmith-organization-system/issues/86), [#87](https://github.com/Sarverott/blacksmith-organization-system/issues/87), [#88](https://github.com/Sarverott/blacksmith-organization-system/issues/88), [#89](https://github.com/Sarverott/blacksmith-organization-system/issues/89), [#90](https://github.com/Sarverott/blacksmith-organization-system/issues/90))
+- [ ] Snyk's pull request check fails: the account's private-test quota is used up (owner)
+- [ ] A red `development` is loud: a failed check on it opens an issue (or pings the owner) instead of waiting for the next revision run; Dependabot merges made on GitHub broke `npm ci` for twelve days unnoticed (2026-12)
+
+
 ## Phase 3: workplaces 
 
 - [x] A Docker image of BOS (`Dockerfile`; Docker Hub and ghcr.io, done in phase 2)
@@ -150,4 +168,3 @@ history: [../changelog/](../changelog/phase-0.md).
 ## Later
 
 - [ ] An API reference on Scalar (`SCALAR_API_TOKEN` in `publish-env`), once BOS has an HTTP API ([TODO] phase)
-- [ ] A red `development` is loud: a failed check on it opens an issue (or pings the owner) instead of waiting for the next revision run; Dependabot merges made on GitHub broke `npm ci` for twelve days unnoticed (2026-12)

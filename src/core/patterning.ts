@@ -10,6 +10,10 @@ export type Chain = {
   solution?: string;
   // where it was seen: commits, runs, dates
   seen?: string[];
+  // what it is about ("dependencies", "ci", "redos"…): chains of one topic are kin
+  topics?: string[];
+  // the ids of chains met together with it, one cause behind several (a combo)
+  related?: string[];
 };
 
 // context (the last one or two events, joined by " → ") → next event → count

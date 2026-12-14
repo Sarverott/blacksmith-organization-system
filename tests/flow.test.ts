@@ -129,6 +129,16 @@ describe("flow: automerging", () => {
     expect(host.calls).toContain("gh pr merge 5 --merge");
   });
 
+  it("merges a bot's checked update into the bot's own branch", async () => {
+    const host = new ScriptedGitHub([
+      ["pr view", view("dependabot/uv/docs/x", "dev/dependabot")],
+      ["pr merge", ""],
+    ]);
+    expect(await new BOS(host).automerge(7, { dir: project() })).toMatchObject({
+      action: "merged",
+    });
+  });
+
   it("leaves to a person: releases, contributors, forks, other directions, closed ones", async () => {
     const cases: [string, RegExp][] = [
       [view("releasing", "master"), /automerge is off/],

@@ -36,6 +36,11 @@ tasks:
     dir: '{{.ROOT_DIR}}'
     cmds: ['{{.SCRIPTS}}/authors.sh {{.CLI_ARGS}}']
 
+  adopt:
+    desc: 'A bot''s branch adopted: development in, docs export, pull request: task workflows:adopt -- dev/dependabot development'
+    dir: '{{.ROOT_DIR}}'
+    cmds: ['{{.SCRIPTS}}/adopt.sh {{.CLI_ARGS}}']
+
   merge-into:
     desc: 'Merge a ref into a branch and push it: task workflows:merge-into -- origin/master development'
     dir: '{{.ROOT_DIR}}'

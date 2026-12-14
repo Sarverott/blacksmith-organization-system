@@ -19,8 +19,12 @@ export function stepText(step: LoopStep): string {
 }
 
 // the contributors' branches flow into development like a step
-function contributorsText({ contributors }: LoopData): string {
-  return `${contributors.pattern.padEnd(14)} → ${contributors.into.padEnd(12)} a person merges`;
+function contributorsText({ contributors, feeders }: LoopData): string {
+  const fed = (feeders ?? []).map(
+    ({ pattern, into, automerge }) =>
+      `\n  ${pattern.padEnd(14)} → ${into.padEnd(12)} ${automerge ? "merges by itself" : "a person merges"}`,
+  );
+  return `${contributors.pattern.padEnd(14)} → ${contributors.into.padEnd(12)} a person merges${fed.join("")}`;
 }
 
 function pullRequestsText({ autocreate, release }: LoopData): string {
