@@ -2,6 +2,7 @@
 // its line in `bos help`, and (next) an MCP tool or an OpenAPI operation. Nothing is
 // described twice.
 import type { BOS } from "../bos.ts";
+import { closesAt, closesAtUnescaped, words } from "./text.ts";
 
 export type Arg = {
   name: string;
@@ -41,12 +42,9 @@ export function tool<R>(
 // a line typed in the REPL → its arguments, as a shell would split them: by spaces, with
 // "double" or 'single' quotes holding one argument together ('almanac judge "Cleo pushes"')
 export function splitLine(line: string): string[] {
-  const args: string[] = [];
-  for (const match of line.matchAll(/"((?:\\.|[^"\\])*)"|'([^']*)'|(\S+)/g)) {
-    const [, double, single, bare] = match;
-    args.push(double !== undefined ? double.replace(/\\(.)/g, "$1") : (single ?? bare ?? ""));
-  }
-  return args;
+  return words(line, { '"': closesAtUnescaped('"'), "'": closesAt("'") }).map(({ open, text }) =>
+    open === '"' ? text.replace(/\\(.)/g, "$1") : text,
+  );
 }
 
 export function parseArgs(argv: string[]): {

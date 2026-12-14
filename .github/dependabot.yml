@@ -41,6 +41,13 @@ updates:
       timezone: Europe/Warsaw
     # Three currently blocked individual updates must leave room for a routine group.
     open-pull-requests-limit: 4
+    # @commitlint/cz-commitlint peers inquirer 9-12 and commitizen 4: a newer major
+    # breaks `npm ci` (inquirer 14 did, 2026-12). Lift when the adapter accepts them.
+    ignore:
+      - dependency-name: inquirer
+        versions: [">= 13"]
+      - dependency-name: commitizen
+        versions: [">= 5"]
     groups:
       npm-routine:
         patterns: ["*"]

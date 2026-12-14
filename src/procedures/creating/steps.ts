@@ -2,6 +2,7 @@ import { LocalGit } from "../../bridges/index.ts";
 import { createIfMissing } from "../../core/context.ts";
 import { packagePath } from "../../core/paths.ts";
 import { fill, templateFiles } from "../../core/template.ts";
+import { trimEnd } from "../../core/text.ts";
 import { GRIH_START } from "../../core/version.ts";
 import { Project, SCOPE_FILE } from "../../models/index.ts";
 import type { CreateContext } from "./context.ts";
@@ -16,8 +17,7 @@ export function parseSource(source: string): { url: string; owner: string; repo:
   const short = /^(?:gh:)?([\w.-]+)\/([\w.-]+?)(?:\.git)?$/.exec(source);
   const github = short && (source.startsWith("gh:") || !/^[./~]/.test(source));
   const url = github ? `https://github.com/${short[1]}/${short[2]}.git` : source;
-  const parts = url
-    .replace(/\/+$/, "")
+  const parts = trimEnd(url, "/")
     .replace(/\.git$/, "")
     .split(/[/:]/)
     .filter(Boolean);

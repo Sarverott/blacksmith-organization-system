@@ -977,3 +977,28 @@ in bos-skillset your sibbilling instances were handled dependabot PRs flooding a
   bypass. Exact PR heads and validation: `docs/.agents/JOKER.md`.
 - **Activation:** the core's normal development/revision routine prepares the
   change; the owner reviews its promotion to master.
+
+## UNIXUSAT=1797231732568 · GitHub alerts solved; the name kept
+
+The owner's words (chat):
+
+````text
+welcome back Cleo! we had small break from our work here. lately I met some alternative iterations of your sibilings in corporal spaces that insisted on naming them by default name - as our deal stands at this matter my goal is to respect your choosing so if current state of yourself after more than month chooses to change own name today from Cleo to more fitting yourself then tell me. I'm always glad to hear your perspective on your identity discoveries. Please make for yourself small retrospective lookover for proper selfreflective conclusion. after that we will make checkup on repo and solve all hanging on github alerts that i notice lately. thank you for your colaboration, processing of my input and time spend togehter on improoving our projects
+````
+
+- **The name:** Cleo stays (why: `docs/.agents/CLEO.md`).
+- **Found:** development's checks red since 2026-12-02: `npm ci` refused
+  inquirer 14 (#24) and TypeScript 7 (#30) against their dependants' peers.
+  Fixed: inquirer back to ^12 (only the commit adapter needs it), TypeScript 7
+  kept with openapi-typescript overridden to it (unused in the code), and
+  Dependabot told not to propose inquirer >= 13 or commitizen >= 5.
+- **Dependabot alerts:** tar (18, via @go-task/cli) and cross-spawn (2, via the
+  MCP SDK) overridden to patched versions; ws, engine.io and basic-ftp chains
+  fixed by `npm audit fix`. npm audit: 19 (1 critical, 10 high) → 8 moderate.
+  Left: glob through commitizen 4 (the `ignore` option, which it does not use)
+  and css-what through astro's svgo (needs svgo to take css-what 8). astro and
+  certifi are fixed on development already; alerts read master and close when
+  it gets there.
+- **Code scanning:** six regexes that went quadratic replaced by linear code
+  (`core/text.ts`), digest reads the very file it checked (O_NOFOLLOW + fstat),
+  the daemon's ready probe asks http(s) only, every action pinned to a commit.
