@@ -67,6 +67,21 @@
       "related": ["docs-export-behind-uv-lock", "transitive-advisory-in-a-tool"]
     },
     {
+      "id": "approved-run-cancels-dispatched-checks",
+      "events": [
+        "workflow:opens-pull-request",
+        "workflow:dispatches-checks",
+        "checks:action-required",
+        "person:approves-run",
+        "checks:cancelled"
+      ],
+      "cataclysm": "checks:cancelled",
+      "solution": "The checks adopt.sh dispatches and the pull_request run GitHub holds for approval shared one concurrency group with cancel-in-progress: approving one cancelled the other. The group names the event too.",
+      "seen": ["PR #92, run 49286685660 cancelled at 12:31:37 on 2026-12-14"],
+      "topics": ["ci", "concurrency", "loop"],
+      "related": ["bot-updates-one-by-one"]
+    },
+    {
       "id": "transitive-advisory-in-a-tool",
       "events": [
         "dependabot:alert",

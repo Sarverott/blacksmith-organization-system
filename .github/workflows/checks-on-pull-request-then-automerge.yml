@@ -22,7 +22,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: pr-checks-${{ github.event.pull_request.number || inputs.pr }}
+  # by event too: the checks adopt.sh starts by hand and the ones GitHub holds for approval
+  # on the same pull request must not cancel each other
+  group: pr-checks-${{ github.event_name }}-${{ github.event.pull_request.number || inputs.pr }}
   cancel-in-progress: true
 
 jobs:
