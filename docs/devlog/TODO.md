@@ -132,8 +132,8 @@ The GitHub issues and alerts of the repository, each solved on `dev/Cleo` (or by
 owner where noted), its chain recorded in the almanac
 (`resources/almanac/patterning/security-and-quality.json`), then the issue closed.
 
-- [ ] Dependabot works from `dev/dependabot`: its pull requests merge there after checks, the docs export follows uv.lock there, and one pull request `dev/dependabot` → `development` is adopted by a person ([#55](https://github.com/Sarverott/blacksmith-organization-system/issues/55))
-- [ ] The broken Dependabot pull requests: #37 (astro, conflicting, superseded), #47 and #54 (uv.lock moved, the docs export not), #49 (commitizen 6 outside the adapter's peers), #52 (Task 3.55 brings back the basic-ftp chain)
+- [x] Dependabot works from `dev/dependabot`: its pull requests merge there after checks, the docs export follows uv.lock there, and one pull request `dev/dependabot` → `development` is adopted by a person ([#55](https://github.com/Sarverott/blacksmith-organization-system/issues/55))
+- [x] The broken Dependabot pull requests: #37 (astro, conflicting, superseded), #47 and #54 (uv.lock moved, the docs export not), #49 (commitizen 6 outside the adapter's peers), #52 (Task 3.55 brings back the basic-ftp chain)
 - [x] `npm ci` red on development since 2026-12-02 (inquirer 14 and TypeScript 7 outside their dependants' peers)
 - [ ] Dependabot alerts: tar (19) and cross-spawn (2) overridden; astro and certifi fixed on development; glob (commitizen 4) and css-what (astro's svgo) wait for upstream
 - [x] Polynomial regular expressions replaced by linear code ([#61](https://github.com/Sarverott/blacksmith-organization-system/issues/61), [#62](https://github.com/Sarverott/blacksmith-organization-system/issues/62), [#63](https://github.com/Sarverott/blacksmith-organization-system/issues/63), [#64](https://github.com/Sarverott/blacksmith-organization-system/issues/64), [#65](https://github.com/Sarverott/blacksmith-organization-system/issues/65), [#66](https://github.com/Sarverott/blacksmith-organization-system/issues/66))
