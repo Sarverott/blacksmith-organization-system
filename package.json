@@ -1,6 +1,6 @@
 {
   "name": "blacksmith-organization-system",
-  "version": "1.15.2",
+  "version": "1.15.3",
   "description": "Blacksmith Organization System (BOS) core: the workshop as code - build its base, listen to its changes, inspect it as one coherent environment",
   "keywords": [
     "bos",
@@ -68,7 +68,7 @@
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
     "@commitlint/cz-commitlint": "^21.2.3",
-    "@go-task/cli": "^3.45.4",
+    "@go-task/cli": "^3.55.0",
     "@google/genai": "^3.7.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/node": "^26.6.6",
@@ -111,6 +111,7 @@
     "cross-spawn": "^7.1.1",
     "openapi-typescript": {
       "typescript": "$typescript"
-    }
+    },
+    "basic-ftp": "^6.2.4"
   }
 }
