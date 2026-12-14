@@ -184,11 +184,13 @@ export function readOmnis(text: string): Sealed {
       section = header[1] ?? "";
       continue;
     }
-    const pair = /^([\w-]+)\s*=\s*(.+)$/.exec(line);
-    if (!pair) {
+    // key = value (split at the first "=", as the key holds none)
+    const equals = line.indexOf("=");
+    const key = line.slice(0, Math.max(equals, 0)).trimEnd();
+    const value = line.slice(equals + 1).trimStart();
+    if (equals === -1 || !/^[\w-]+$/.test(key) || !value) {
       continue;
     }
-    const [, key = "", value = ""] = pair;
     const strings = [...value.matchAll(/"([^"]*)"/g)].map((match) => match[1] ?? "");
     if (section === "moriatur" && key === "UNIXUSAT") {
       sealed.unixusat = Number(value);

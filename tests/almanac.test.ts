@@ -1,5 +1,5 @@
 // The almanac: rulesets judged by code, chains of events remembered.
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   BOS,
+  type Chain,
   categorize,
   globMatches,
   judgeCase,
@@ -168,5 +169,19 @@ describe("almanac: patterning", () => {
     const { chains: known, prediction } = await bos.recall(["commit", "hook:bump-version"]);
     expect(known.map((chain) => chain.id)).toContain("commit-header-too-long");
     expect(prediction?.next.map((next) => next.event)).toContain("push:revision");
+  });
+
+  it("links the chains met together, every one it names being known", async () => {
+    const { chains } = await bos.recall(["dependabot:major-bump", "npm-ci:eresolve"]);
+    expect(chains[0]?.id).toBe("bot-major-breaks-npm-ci");
+    expect(chains[0]?.related).toContain("docs-export-behind-uv-lock");
+    const file = join(PACKAGE_ALMANAC, "patterning", "security-and-quality.json");
+    const shipped = JSON.parse(readFileSync(file, "utf8")) as { chains: Chain[] };
+    const ids = new Set(shipped.chains.map((chain) => chain.id));
+    for (const chain of shipped.chains) {
+      for (const id of chain.related ?? []) {
+        expect(ids, `${chain.id} names ${id}`).toContain(id);
+      }
+    }
   });
 });

@@ -1,5 +1,5 @@
 // The craft loop of one project: which branch goes where, and what merges by itself.
-import { DEFAULT_LOOP, type LoopData } from "./data.ts";
+import { DEFAULT_LOOP, type Feeder, type LoopData } from "./data.ts";
 
 export type LoopStep = { from: string; to: string; automerge: boolean; back: string[] };
 
@@ -49,7 +49,24 @@ export class Loop {
         `contributors.pattern "${data.contributors.pattern}" must end with * and not be a station`,
       );
     }
+    for (const feeder of data.feeders ?? []) {
+      if (!feeder.pattern.endsWith("*") || known.has(feeder.pattern)) {
+        out.push(`feeders: pattern "${feeder.pattern}" must end with * and not be a station`);
+      }
+      const contributor = data.contributors.pattern.slice(0, -1);
+      if (!feeder.into.startsWith(contributor) || known.has(feeder.into)) {
+        out.push(`feeders: "${feeder.into}" is not a contributor's branch`);
+      }
+    }
     return out;
+  }
+
+  // the feeder a branch comes from ("dependabot/npm…" → dev/dependabot), if any
+  feeder(branch: string): Feeder | null {
+    return (
+      (this.data.feeders ?? []).find((feeder) => branch.startsWith(feeder.pattern.slice(0, -1))) ??
+      null
+    );
   }
 
   isContributor(branch: string): boolean {
@@ -61,6 +78,10 @@ export class Loop {
 
   // the forward step of a branch, or null when the branch is not part of the loop
   step(branch: string): LoopStep | null {
+    const feeder = this.feeder(branch);
+    if (feeder) {
+      return { from: branch, to: feeder.into, automerge: feeder.automerge, back: [] };
+    }
     if (this.isContributor(branch)) {
       return { from: branch, to: this.data.contributors.into, automerge: false, back: [] };
     }

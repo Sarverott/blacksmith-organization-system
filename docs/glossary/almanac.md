@@ -79,6 +79,11 @@ probabilities. It also *recalls* the chains that contain them, with their
 cataclysms and solutions. So a situation met once is remembered as a
 probable chain of events, and the next time it can be seen coming.
 
+A chain may name its `topics` (`"dependencies"`, `"ci"`, `"redos"`…) and the
+chains it was met `related` with: one cause behind several failures (a
+combo), e.g. a bot's merge that broke `npm ci` and left the docs export
+behind in the same week. Recalling one shows the others it was met with.
+
 ## In code
 
 - `src/core/ruling.ts`: `judgeCase(rulesets, case)`, `categorize(text, rulesets)`.

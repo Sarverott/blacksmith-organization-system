@@ -1,11 +1,14 @@
-# Read by Dependabot from master. Version PRs go through development/revision;
-# security updates keep GitHub's separate default-branch handling and PR limit.
+# Read by Dependabot from master. Version PRs go into dev/dependabot, the bot's own
+# contributor branch (issue #55): each merges there by itself once checked, the docs
+# export follows uv.lock there, and one pull request dev/dependabot → development waits
+# for a person (checks-on-pull-request-then-automerge.yml, scripts/workflows/adopt.sh).
+# Security updates keep GitHub's separate default-branch handling and PR limit.
 # Routine compatible updates travel together; majors remain individual reviews.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
-    target-branch: development
+    target-branch: dev/dependabot
     schedule:
       interval: weekly
       day: monday
@@ -19,7 +22,7 @@ updates:
 
   - package-ecosystem: uv
     directory: /docs
-    target-branch: development
+    target-branch: dev/dependabot
     schedule:
       interval: weekly
       day: monday
@@ -33,7 +36,7 @@ updates:
 
   - package-ecosystem: npm
     directory: /
-    target-branch: development
+    target-branch: dev/dependabot
     schedule:
       interval: weekly
       day: monday
@@ -41,6 +44,13 @@ updates:
       timezone: Europe/Warsaw
     # Three currently blocked individual updates must leave room for a routine group.
     open-pull-requests-limit: 4
+    # @commitlint/cz-commitlint peers inquirer 9-12 and commitizen 4: a newer major
+    # breaks `npm ci` (inquirer 14 did, 2026-12). Lift when the adapter accepts them.
+    ignore:
+      - dependency-name: inquirer
+        versions: [">= 13"]
+      - dependency-name: commitizen
+        versions: [">= 5"]
     groups:
       npm-routine:
         patterns: ["*"]
@@ -48,7 +58,7 @@ updates:
 
   - package-ecosystem: docker
     directory: /
-    target-branch: development
+    target-branch: dev/dependabot
     schedule:
       interval: weekly
       day: monday

@@ -1,6 +1,7 @@
 # The quick check of a push to development or a contributor's branch: only the parts
 # of checks-reusable-set.yml that what was pushed touches (code, docs). Everything
-# runs on revision and on pull requests.
+# runs on revision and on pull requests. On development, a failure opens (or adds to)
+# the issue "`development` is red", and the next green run closes it.
 name: "checks › on push to development and dev/**: only the changed parts"
 
 on:
@@ -18,9 +19,9 @@ jobs:
       code: ${{ steps.what.outputs.code }}
       docs: ${{ steps.what.outputs.docs }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
-      - uses: go-task/setup-task@v2
+      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
       - name: What the push changed
         id: what
         run: task workflows:changes -- "${{ github.event.before }}"
@@ -32,3 +33,18 @@ jobs:
     with:
       code: ${{ needs.changes.outputs.code == 'true' }}
       docs: ${{ needs.changes.outputs.docs == 'true' }}
+
+  alarm:
+    needs: [changes, checks]
+    if: always() && github.ref == 'refs/heads/development' && (needs.checks.result != 'skipped' || needs.changes.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: A red development is loud, a green one closes the alarm
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ (needs.changes.result == 'failure' || needs.checks.result == 'failure') && 'red' || 'green' }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash scripts/workflows/alarm.sh "$STATE" development "$RUN"

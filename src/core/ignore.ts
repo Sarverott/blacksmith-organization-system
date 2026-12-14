@@ -5,6 +5,7 @@
 // .gitignore's directory, a trailing / matches directories only, *, ?, [abc], **. The last
 // pattern that matches decides; a directory left out is never entered.
 import type { Host } from "./host.ts";
+import { trimEnd } from "./text.ts";
 
 export type IgnoreRule = {
   // the directory of the .gitignore, relative to the walked root ("" for the root)
@@ -65,7 +66,7 @@ export function ignoreRules(text: string, base = ""): IgnoreRule[] {
       line = line.slice(1);
     }
     const dirOnly = line.endsWith("/");
-    line = line.replace(/\/+$/, "");
+    line = trimEnd(line, "/");
     if (!line) {
       continue;
     }

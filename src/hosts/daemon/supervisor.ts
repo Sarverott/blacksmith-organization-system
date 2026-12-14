@@ -23,6 +23,7 @@ import {
   type DaemonState,
   instanceEnv,
   logLine,
+  readyUrl,
   restarts,
   type Service,
 } from "../../core/daemon.ts";
@@ -54,7 +55,7 @@ const state: DaemonState = {
   supervisor: process.pid,
   status: "running",
   startedAt: Date.now(),
-  ready: service.ready ? false : null,
+  ready: readyUrl(service.ready) ? false : null,
   lines: 0,
   alerts: 0,
   threads: Math.max(1, service.threads ?? 2),
@@ -112,7 +113,7 @@ for (const monitor of monitors) {
     state.alerts++;
     appendFileSync(alertsPath, `${alert}\n`);
   });
-  monitor.on("error", (error) => say(`monitor thread failed: ${error.message}`));
+  monitor.on("error", (error: Error) => say(`monitor thread failed: ${error.message}`));
 }
 function monitor(line: string): void {
   if (!service.alerts?.length) {
@@ -206,12 +207,16 @@ function kill(slot: Slot, signal: NodeJS.Signals): void {
 // the ready URL asked every 2 s until it answers, then every 30 s (each ask may be a line of
 // the service's own log)
 let probe: NodeJS.Timeout | null = null;
-if (service.ready) {
-  const url = service.ready;
+const url = readyUrl(service.ready);
+if (service.ready && !url) {
+  say(`ready: ${service.ready} is not an http(s) URL; not asked`);
+}
+if (url) {
   const ask = async () => {
     const before = state.ready;
     try {
-      state.ready = (await fetch(url, { signal: AbortSignal.timeout(1500) })).ok;
+      const { ok } = await fetch(url, { signal: AbortSignal.timeout(1500), redirect: "manual" });
+      state.ready = ok === true;
     } catch {
       state.ready = false;
     }

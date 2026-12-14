@@ -38,6 +38,24 @@ describe("the craft loop", () => {
     expect(loop.step("feature/x")).toBeNull();
   });
 
+  it("gathers a bot's branches in its own dev/<name>, merging them there by itself", () => {
+    expect(loop.step("dependabot/npm_and_yarn/development/npm-routine-1")).toEqual({
+      from: "dependabot/npm_and_yarn/development/npm-routine-1",
+      to: "dev/dependabot",
+      automerge: true,
+      back: [],
+    });
+    // the bot's own branch is a contributor's: a person adopts it into development
+    expect(loop.step("dev/dependabot")).toMatchObject({ to: "development", automerge: false });
+    expect(
+      () =>
+        new Loop({
+          ...DEFAULT_LOOP,
+          feeders: [{ pattern: "bot/", into: "development", automerge: true }],
+        }),
+    ).toThrow(/pattern "bot\/" must end with \*.*"development" is not a contributor's branch/);
+  });
+
   it("refuses a loop that goes nowhere or names unknown branches", () => {
     const broken = {
       ...DEFAULT_LOOP,

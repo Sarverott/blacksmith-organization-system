@@ -23,6 +23,13 @@ dev/<name> ──► development ──► revision ──► testing ──► 
 | `releasing` | a release being made: version, changelog, authors | `master`, or `rejection` |
 | `master` | the spine of canon; never committed to directly | `development` (the release comes back) |
 | `rejection` | what failed a stage | `development` |
+| `dependabot/*` | one update proposed by a bot (a *feeder*) | `dev/dependabot`, merged by itself once checked |
+
+**Feeders** (`feeders` in the loop data): branches a bot opens, gathered in
+the bot's own `dev/<name>` instead of reaching `development` one by one. The
+bot is a contributor like any other: `dev/dependabot` collects every checked
+update, the docs export is made to follow `docs/uv.lock` there, and one pull
+request `dev/dependabot` → `development` waits for a person to adopt it.
 
 Every step between stations is a pull request. The loop opens it by itself;
 whether it also merges by itself is a flag per direction (from gitrecon:

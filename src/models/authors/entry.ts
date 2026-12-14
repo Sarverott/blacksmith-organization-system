@@ -1,5 +1,8 @@
 // One line of AUTHORS (glossary: authors):
 //   NICKNAME	"NAMED IDENTITY"	<EMAIL>	(URL)	[SIGN::type::public sign]
+
+import { closesAt, words } from "../../core/text.ts";
+
 export type AuthorEntry = {
   nickname: string | null;
   identity: string | null;
@@ -13,7 +16,7 @@ export type AuthorKind = "full" | "verified" | "mentioned";
 // someone in the commits: author, committer or Co-authored-by
 export type Identity = { name: string; email: string };
 
-const TOKEN = /"([^"]*)"|<([^>]*)>|\(([^)]*)\)|\[([^\]]*)\]|(\S+)/g;
+const FIELDS = { '"': closesAt('"'), "<": closesAt(">"), "(": closesAt(")"), "[": closesAt("]") };
 
 // null for a blank line or a # comment
 export function parseEntry(line: string): AuthorEntry | null {
@@ -22,17 +25,17 @@ export function parseEntry(line: string): AuthorEntry | null {
     return null;
   }
   const entry: AuthorEntry = { nickname: null, identity: null, email: null, url: null, signs: [] };
-  for (const [, identity, email, url, sign, bare] of text.matchAll(TOKEN)) {
-    if (identity !== undefined) {
-      entry.identity ??= identity;
-    } else if (email !== undefined) {
-      entry.email ??= email;
-    } else if (url !== undefined) {
-      entry.url ??= url;
-    } else if (sign !== undefined) {
-      entry.signs.push(sign);
-    } else if (bare !== undefined) {
-      entry.nickname ??= bare;
+  for (const { open, text: field } of words(text, FIELDS)) {
+    if (open === '"') {
+      entry.identity ??= field;
+    } else if (open === "<") {
+      entry.email ??= field;
+    } else if (open === "(") {
+      entry.url ??= field;
+    } else if (open === "[") {
+      entry.signs.push(field);
+    } else {
+      entry.nickname ??= field;
     }
   }
   return entry;
@@ -103,9 +106,13 @@ export function completed(entry: AuthorEntry, { name, email }: Identity): Author
 
 // "Name <email>", as git trailers write it
 export function parseIdentity(text: string): Identity | null {
-  const match = text.trim().match(/^(.*?)\s*<([^>]*)>$/);
-  if (match) {
-    return { name: (match[1] ?? "").trim(), email: (match[2] ?? "").trim() };
+  const line = text.trim();
+  // the email: from the first "<" after the last inner ">" to the ">" that ends the line
+  const open = line.endsWith(">")
+    ? line.indexOf("<", line.lastIndexOf(">", line.length - 2) + 1)
+    : -1;
+  if (open !== -1) {
+    return { name: line.slice(0, open).trim(), email: line.slice(open + 1, -1).trim() };
   }
-  return text.trim() ? { name: text.trim(), email: "" } : null;
+  return line ? { name: line, email: "" } : null;
 }

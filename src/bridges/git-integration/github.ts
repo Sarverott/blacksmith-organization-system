@@ -1,5 +1,7 @@
 // extends remote-git
 // GitHub through its CLI, `gh` (authenticated by GH_TOKEN in GitHub Actions, or `gh auth login`).
+
+import { trimEnd } from "../../core/text.ts";
 import { RemoteGit } from "./remote-git.ts";
 
 export type Comparison = { aheadBy: number; commits: { parents: number; message: string }[] };
@@ -73,7 +75,7 @@ export class GitHub extends RemoteGit {
       "--body",
       body,
     ]);
-    const number = Number(url.replace(/\/+$/, "").split("/").pop());
+    const number = Number(trimEnd(url, "/").split("/").pop());
     if (!Number.isInteger(number)) {
       throw new Error(`gh pr create: no pull request number in "${url}"`);
     }

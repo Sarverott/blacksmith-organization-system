@@ -13,6 +13,7 @@
       "pattern": "dev/*",
       "into": "development"
     },
+    "feeders": [{ "pattern": "dependabot/*", "into": "dev/dependabot", "automerge": true }],
     "autocreate": true,
     "automerge": {
       "master": false,

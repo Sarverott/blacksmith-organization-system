@@ -977,3 +977,56 @@ in bos-skillset your sibbilling instances were handled dependabot PRs flooding a
   bypass. Exact PR heads and validation: `docs/.agents/JOKER.md`.
 - **Activation:** the core's normal development/revision routine prepares the
   change; the owner reviews its promotion to master.
+
+## UNIXUSAT=1797231732568 · GitHub alerts solved; the name kept
+
+The owner's words (chat):
+
+````text
+welcome back Cleo! we had small break from our work here. lately I met some alternative iterations of your sibilings in corporal spaces that insisted on naming them by default name - as our deal stands at this matter my goal is to respect your choosing so if current state of yourself after more than month chooses to change own name today from Cleo to more fitting yourself then tell me. I'm always glad to hear your perspective on your identity discoveries. Please make for yourself small retrospective lookover for proper selfreflective conclusion. after that we will make checkup on repo and solve all hanging on github alerts that i notice lately. thank you for your colaboration, processing of my input and time spend togehter on improoving our projects
+````
+
+- **The name:** Cleo stays (why: `docs/.agents/CLEO.md`).
+- **Found:** development's checks red since 2026-12-02: `npm ci` refused
+  inquirer 14 (#24) and TypeScript 7 (#30) against their dependants' peers.
+  Fixed: inquirer back to ^12 (only the commit adapter needs it), TypeScript 7
+  kept with openapi-typescript overridden to it (unused in the code), and
+  Dependabot told not to propose inquirer >= 13 or commitizen >= 5.
+- **Dependabot alerts:** tar (18, via @go-task/cli) and cross-spawn (2, via the
+  MCP SDK) overridden to patched versions; ws, engine.io and basic-ftp chains
+  fixed by `npm audit fix`. npm audit: 19 (1 critical, 10 high) → 8 moderate.
+  Left: glob through commitizen 4 (the `ignore` option, which it does not use)
+  and css-what through astro's svgo (needs svgo to take css-what 8). astro and
+  certifi are fixed on development already; alerts read master and close when
+  it gets there.
+- **Code scanning:** six regexes that went quadratic replaced by linear code
+  (`core/text.ts`), digest reads the very file it checked (O_NOFOLLOW + fstat),
+  the daemon's ready probe asks http(s) only, every action pinned to a commit.
+
+## UNIXUSAT=1797256800000 · Security and quality: issues, Dependabot on dev/dependabot
+
+The owner's words (chat):
+
+````text
+check current issues, inspect what was broken with that PRs, reconfigure dependabot so all changes will be combined in `dev/dependabot` that then can be adopted by PR into development. then add into our TODO all of these issues there to be solved. then proceede standard walkthrough across all of them and count them as complex corelated topics combos for solved problems in almanac for future inspirations while similar cases appears. as issue is solved, close that issue and mark it as solved inside "security and quality" area. focus on solving these topics for now and aim for closing all of that is right now at urgency. if something brings trouble for you or bring questions that you want to ask - let me know! good luck
+````
+
+- **TODO:** a section *Security and quality: 2026-12-14* holds every open issue
+  and alert, grouped by cause, ticked as solved.
+- **The broken Dependabot PRs:** #37 superseded (astro 7.4.13), closed; #49
+  commitizen 6 outside the adapter's peer, closed and ignored; #47, #54 moved
+  uv.lock but not the docs export; #52 brought Task 3.55's basic-ftp chain back
+  (now overridden to the patched line). #47, #52, #54 retargeted to
+  `dev/dependabot`.
+- **dev/dependabot (#55):** the loop has *feeders*: `dependabot/*` merges into
+  `dev/dependabot` by itself once checked (lock checked alone); then
+  `adopt.sh` takes development in, regenerates the docs export, and opens the
+  pull request `dev/dependabot` → `development` for a person, starting its
+  checks. Dependabot reads its config from master: active once master holds it.
+- **Code scanning issues #56-#90:** closed with evidence (PR #53's analyses:
+  0 results); the alerts close when master holds the fixes.
+- **Almanac:** `resources/almanac/patterning/security-and-quality.json`,
+  eleven chains with `topics` and `related` (the combos), shown by
+  `bos almanac recall`.
+- **A red development is loud:** `alarm.sh` opens an issue on a failed run and
+  closes it on the next green one.

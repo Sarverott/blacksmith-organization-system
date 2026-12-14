@@ -5,8 +5,10 @@ import { createHash } from "node:crypto";
 import {
   appendFileSync,
   closeSync,
+  constants,
   cpSync,
   existsSync,
+  fstatSync,
   lstatSync,
   mkdirSync,
   openSync,
@@ -69,18 +71,25 @@ export class NodeHost implements Host {
   }
 
   digest(path: string, algorithm: DigestAlgorithm): string | null {
+    let fd: number | null = null;
     try {
-      // lstat: a link is not followed, it is not a file of its own
-      if (!lstatSync(path).isFile()) {
+      // opened once, never through a link (a link is not a file of its own), and the file
+      // checked is the one read: nothing can be swapped in between
+      fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW);
+      if (!fstatSync(fd).isFile()) {
         return null;
       }
-      const bytes = readFileSync(path);
+      const bytes = readFileSync(fd);
       if (algorithm === "crc32") {
         return crc32(bytes).toString(16).padStart(8, "0");
       }
       return createHash(algorithm).update(bytes).digest("hex");
     } catch {
       return null;
+    } finally {
+      if (fd !== null) {
+        closeSync(fd);
+      }
     }
   }
 
