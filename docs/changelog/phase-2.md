@@ -1002,3 +1002,31 @@ welcome back Cleo! we had small break from our work here. lately I met some alte
 - **Code scanning:** six regexes that went quadratic replaced by linear code
   (`core/text.ts`), digest reads the very file it checked (O_NOFOLLOW + fstat),
   the daemon's ready probe asks http(s) only, every action pinned to a commit.
+
+## UNIXUSAT=1797256800000 · Security and quality: issues, Dependabot on dev/dependabot
+
+The owner's words (chat):
+
+````text
+check current issues, inspect what was broken with that PRs, reconfigure dependabot so all changes will be combined in `dev/dependabot` that then can be adopted by PR into development. then add into our TODO all of these issues there to be solved. then proceede standard walkthrough across all of them and count them as complex corelated topics combos for solved problems in almanac for future inspirations while similar cases appears. as issue is solved, close that issue and mark it as solved inside "security and quality" area. focus on solving these topics for now and aim for closing all of that is right now at urgency. if something brings trouble for you or bring questions that you want to ask - let me know! good luck
+````
+
+- **TODO:** a section *Security and quality: 2026-12-14* holds every open issue
+  and alert, grouped by cause, ticked as solved.
+- **The broken Dependabot PRs:** #37 superseded (astro 7.4.13), closed; #49
+  commitizen 6 outside the adapter's peer, closed and ignored; #47, #54 moved
+  uv.lock but not the docs export; #52 brought Task 3.55's basic-ftp chain back
+  (now overridden to the patched line). #47, #52, #54 retargeted to
+  `dev/dependabot`.
+- **dev/dependabot (#55):** the loop has *feeders*: `dependabot/*` merges into
+  `dev/dependabot` by itself once checked (lock checked alone); then
+  `adopt.sh` takes development in, regenerates the docs export, and opens the
+  pull request `dev/dependabot` → `development` for a person, starting its
+  checks. Dependabot reads its config from master: active once master holds it.
+- **Code scanning issues #56-#90:** closed with evidence (PR #53's analyses:
+  0 results); the alerts close when master holds the fixes.
+- **Almanac:** `resources/almanac/patterning/security-and-quality.json`,
+  eleven chains with `topics` and `related` (the combos), shown by
+  `bos almanac recall`.
+- **A red development is loud:** `alarm.sh` opens an issue on a failed run and
+  closes it on the next green one.
