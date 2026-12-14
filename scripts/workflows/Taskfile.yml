@@ -36,6 +36,11 @@ tasks:
     dir: '{{.ROOT_DIR}}'
     cmds: ['{{.SCRIPTS}}/authors.sh {{.CLI_ARGS}}']
 
+  alarm:
+    desc: 'A red branch opens one issue, a green run closes it: task workflows:alarm -- red|green <branch> <run URL>'
+    dir: '{{.ROOT_DIR}}'
+    cmds: ['{{.SCRIPTS}}/alarm.sh {{.CLI_ARGS}}']
+
   adopt:
     desc: 'A bot''s branch adopted: development in, docs export, pull request: task workflows:adopt -- dev/dependabot development'
     dir: '{{.ROOT_DIR}}'
