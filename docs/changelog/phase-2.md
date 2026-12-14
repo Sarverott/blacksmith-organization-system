@@ -1030,3 +1030,20 @@ check current issues, inspect what was broken with that PRs, reconfigure dependa
   `bos almanac recall`.
 - **A red development is loud:** `alarm.sh` opens an issue on a failed run and
   closes it on the next green one.
+
+## UNIXUSAT=1797260400000 · Snyk off for now; the stacked docs PR rebuilt
+
+The owner's words (chat):
+
+````text
+please disable snyk for now and look at stacked PR that brings conflicts - if you can be so kind with resolving these for me it will be wonderfull. thank you very much in advance Cleo
+````
+
+- **Snyk:** its check came from a repository webhook (Snyk's legacy GitHub
+  integration), not a workflow; the webhook is set inactive, so it can be
+  switched back on as it was. The `snyk` devDependency stays.
+- **The stacked PR #54:** `dev/dependabot` had been rewritten (#94 brought
+  development in, the bot's commits now linear on top of the v1.15.9 release),
+  while #54 still stood on the old history and dragged its npm merges along.
+  With master holding the new dependabot.yml, Dependabot rebased it onto
+  `dev/dependabot` and kept that base.
