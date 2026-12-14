@@ -112,7 +112,7 @@ for (const monitor of monitors) {
     state.alerts++;
     appendFileSync(alertsPath, `${alert}\n`);
   });
-  monitor.on("error", (error) => say(`monitor thread failed: ${error.message}`));
+  monitor.on("error", (error: Error) => say(`monitor thread failed: ${error.message}`));
 }
 function monitor(line: string): void {
   if (!service.alerts?.length) {
