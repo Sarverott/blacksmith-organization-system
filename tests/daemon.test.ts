@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { backoff, instanceEnv, restarts, serviceProblems } from "../src/index.ts";
+import { backoff, instanceEnv, readyUrl, restarts, serviceProblems } from "../src/index.ts";
 import { bosFor, tempWorkshop, write } from "./helpers.ts";
 
 const until = async (check: () => boolean, ms = 8000) => {
@@ -63,6 +63,13 @@ describe("daemon (pure)", () => {
     expect(restarts({ name: "x", command: "x", restart: "always" }, 1, true)).toBe(false);
     expect([0, 1, 2, 10].map(backoff)).toEqual([500, 1000, 2000, 30000]);
     expect(serviceProblems({ name: "a b", alerts: ["("] })).toHaveLength(3);
+    // the ready probe asks http(s) only
+    expect(readyUrl("http://127.0.0.1:11434")).toBe("http://127.0.0.1:11434/");
+    expect(readyUrl("file:///etc/passwd")).toBeNull();
+    expect(readyUrl("not a url")).toBeNull();
+    expect(serviceProblems({ name: "x", command: "x", ready: "file:///etc/passwd" })).toEqual([
+      "ready: an http(s) URL, not file:///etc/passwd",
+    ]);
   });
 });
 

@@ -124,6 +124,16 @@ export function logLine(name: string, n: number | "supervisor", stream: string, 
 }
 
 // a service's spec checked: what is wrong with it, nothing when it can run
+// the ready URL, when it is one the probe may ask: http or https only (never file: or
+// another scheme a service file could slip in), null otherwise
+export function readyUrl(ready: string | undefined): string | null {
+  if (!ready || !URL.canParse(ready)) {
+    return null;
+  }
+  const url = new URL(ready);
+  return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+}
+
 export function serviceProblems(service: Partial<Service>): string[] {
   const problems: string[] = [];
   if (!service.name || !/^[\w.-]+$/.test(service.name)) {
@@ -137,6 +147,9 @@ export function serviceProblems(service: Partial<Service>): string[] {
   }
   if (service.context && !["shared", "separate"].includes(service.context)) {
     problems.push("context: shared or separate");
+  }
+  if (service.ready !== undefined && !readyUrl(service.ready)) {
+    problems.push(`ready: an http(s) URL, not ${service.ready}`);
   }
   for (const pattern of service.alerts ?? []) {
     try {

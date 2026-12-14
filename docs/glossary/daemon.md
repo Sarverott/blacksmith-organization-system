@@ -33,7 +33,8 @@ in the package (every workshop has `ollama`), or the workshop's own
 - **alerts**: regular expressions; the lines that match are copied to the
   alerts log by the **monitor threads** (`threads`, a pool of worker
   threads), so a flood of lines never holds up the supervisor.
-- **ready**: a URL asked until it answers (then every 30 s).
+- **ready**: an http(s) URL asked until it answers (then every 30 s); any other
+  scheme is refused, and a redirect is not followed (it does not count as ready).
 
 ## The supervisor
 
