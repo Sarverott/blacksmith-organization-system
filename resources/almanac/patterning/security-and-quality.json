@@ -82,6 +82,21 @@
       "related": ["bot-updates-one-by-one"]
     },
     {
+      "id": "bot-pull-request-merged-by-hand",
+      "events": [
+        "dependabot:pull-request",
+        "person:merges-on-github",
+        "adopt:skipped",
+        "docs-export:stale",
+        "checks:docs-failed"
+      ],
+      "cataclysm": "checks:docs-failed",
+      "solution": "adopt ran only after automerge; a bot's pull request merged by a person left the export behind on dev/dependabot (PR #92 red). Done by hand once (development in, export regenerated), and for good: the push checks run adopt on every push to dev/dependabot not made by the workflows' bot.",
+      "seen": ["#54 merged by hand 2026-12-14 12:54; fixed in 37f19f7"],
+      "topics": ["ci", "loop", "docs"],
+      "related": ["docs-export-behind-uv-lock", "bot-updates-one-by-one"]
+    },
+    {
       "id": "transitive-advisory-in-a-tool",
       "events": [
         "dependabot:alert",
